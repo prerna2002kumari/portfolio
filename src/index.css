@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-smoky: #121212;
+  --color-eerie-1: #202022;
+  --color-eerie-2: #1e1e1f;
+  --color-onyx: #2b2b2c;
+  --color-jet: #383838;
+  --color-white-1: #ffffff;
+  --color-white-2: #fafafa;
+  --color-light-gray: #d6d6d6;
+  --color-light-gray-70: rgba(214, 214, 214, 0.72);
+  --color-muted: #9e9ea3;
+  --color-accent: #ffdb70;
+  --color-accent-hover: #ffe594;
+  --color-accent-soft: rgba(255, 219, 112, 0.12);
+  --color-danger: #d46a6a;
+  --color-success: #79b88a;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-smoky);
+    color: var(--color-light-gray);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-smoky);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--color-white-2);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-smoky);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-onyx);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-jet);
+}
+
+/* Marquee animation for Tech Stack & Tools */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-reverse 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-container:hover .marquee-track,
+.marquee-container:hover .marquee-track-reverse,
+.marquee-paused .marquee-track,
+.marquee-paused .marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+/* Subtle dot pattern for map & placeholder surfaces */
+.bg-subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track,
+  .marquee-track-reverse {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  aside,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    border: none !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+  }
+}
