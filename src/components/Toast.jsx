@@ -9,7 +9,7 @@ export default function Toast() {
   return (
     <div
       aria-live="polite"
-      className="no-print fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 pointer-events-none max-w-sm w-full flex justify-end"
+      className="no-print fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-50 pointer-events-none max-w-sm w-full flex justify-end"
     >
       <AnimatePresence>
         {toast && (

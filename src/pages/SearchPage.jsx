@@ -105,7 +105,7 @@ export default function SearchPage() {
     >
       <PageHeader
         title="Search"
-        subtitle="Find projects, technical articles, skills, and certifications across the entire portfolio."
+        subtitle="Find research projects, study notes, skills, honors, and academic certifications."
       />
 
       {/* Search Form */}
@@ -117,7 +117,7 @@ export default function SearchPage() {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search React, Flutter, architecture, analytics..."
+              placeholder="Search economics, CPI, SQL, econometrics, GIPE..."
               aria-label="Search entire website"
               className="w-full rounded-xl border border-jet bg-eerie-1 pl-11 pr-10 py-3 text-sm text-white-2 placeholder:text-muted/80 focus:border-accent focus:outline-none transition-colors"
             />
@@ -237,7 +237,7 @@ export default function SearchPage() {
         ) : (
           <div className="rounded-2xl border border-jet bg-eerie-1 px-6 py-12 text-center">
             <p className="text-sm font-medium text-white-2">No results found for &ldquo;{query}&rdquo;</p>
-            <p className="mt-1 text-xs text-muted">Try searching for React, Flutter, Dashboard, Architecture, or AWS.</p>
+            <p className="mt-1 text-xs text-muted">Try searching for Economics, CPI, Econometrics, SQL, or GIPE.</p>
           </div>
         )}
       </motion.section>

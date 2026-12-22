@@ -11,24 +11,21 @@ import {
   Linkedin,
   Mail,
   MapPin,
-  Twitter,
-  Code2,
   Maximize2,
+  Phone,
 } from 'lucide-react';
-import { PROFILE, generateResumeText } from '../data/profileData';
+import { PROFILE } from '../data/profileData';
 import { useApp } from '../context/AppContext';
 import Modal from './Modal';
 
 function SocialIcon({ name }) {
   switch (name) {
-    case 'github':
-      return <Github className="h-4 w-4" aria-hidden="true" />;
     case 'linkedin':
       return <Linkedin className="h-4 w-4" aria-hidden="true" />;
-    case 'twitter':
-      return <Twitter className="h-4 w-4" aria-hidden="true" />;
-    case 'codepen':
-      return <Code2 className="h-4 w-4" aria-hidden="true" />;
+    case 'phone':
+      return <Phone className="h-4 w-4" aria-hidden="true" />;
+    case 'github':
+      return <Github className="h-4 w-4" aria-hidden="true" />;
     default:
       return <Mail className="h-4 w-4" aria-hidden="true" />;
   }
@@ -40,32 +37,18 @@ export default function Sidebar() {
   const [avatarError, setAvatarError] = useState(false);
   const { showToast, totalSavedCount } = useApp();
 
-  const handleCopyEmail = async () => {
+  const handleCopy = async (value, label) => {
     try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      showToast('Email copied to clipboard', 'success');
+      await navigator.clipboard.writeText(value);
+      showToast(`${label} copied to clipboard`, 'success');
     } catch {
-      showToast(PROFILE.email);
+      showToast(value);
     }
-  };
-
-  const handleDownloadResume = () => {
-    const content = generateResumeText();
-    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Prerna-Kumari-Resume.txt';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showToast('Resume downloaded (local text copy)', 'success');
   };
 
   return (
     <>
-      <aside className="no-print lg:sticky lg:top-8 lg:self-start w-full lg:w-[290px] xl:w-[300px] shrink-0 rounded-[20px] border border-jet bg-eerie-2 p-5 sm:p-6 transition-all">
+      <aside className="no-print lg:sticky lg:top-8 lg:self-start w-full lg:w-[292px] xl:w-[304px] shrink-0 rounded-[20px] border border-jet bg-eerie-2 p-5 sm:p-6 transition-all">
         {/* Top identity header */}
         <div className="flex lg:flex-col items-center lg:text-center gap-4">
           <button
@@ -98,7 +81,7 @@ export default function Sidebar() {
                 {PROFILE.name}
               </h1>
             </Link>
-            <p className="mt-1 text-xs sm:text-sm font-medium text-muted">
+            <p className="mt-1 text-xs sm:text-sm font-medium text-accent/90">
               {PROFILE.role}
             </p>
             <p className="hidden lg:block mt-3 text-xs text-light-gray/75 leading-relaxed">
@@ -121,8 +104,8 @@ export default function Sidebar() {
           </button>
         </div>
 
-        {/* Desktop always visible / Mobile collapsible details */}
-        <div className="hidden lg:block mt-6 pt-6 border-t border-jet/80 space-y-5">
+        {/* Desktop details */}
+        <div className="hidden lg:block mt-6 pt-6 border-t border-jet/80 space-y-4">
           <div className="flex items-start gap-3">
             <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-jet bg-eerie-1 text-accent">
               <Mail className="h-4 w-4" aria-hidden="true" />
@@ -131,11 +114,29 @@ export default function Sidebar() {
               <p className="text-[11px] font-medium text-muted">Email</p>
               <button
                 type="button"
-                onClick={handleCopyEmail}
+                onClick={() => handleCopy(PROFILE.email, 'Email')}
                 title="Click to copy email"
                 className="mt-0.5 flex items-center gap-1.5 text-xs font-medium text-white-2 hover:text-accent transition-colors max-w-full cursor-pointer"
               >
                 <span className="truncate">{PROFILE.email}</span>
+                <Copy className="h-3 w-3 shrink-0 opacity-60" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-jet bg-eerie-1 text-accent">
+              <Phone className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-[11px] font-medium text-muted">Phone</p>
+              <button
+                type="button"
+                onClick={() => handleCopy(PROFILE.phone, 'Phone number')}
+                title="Click to copy phone number"
+                className="mt-0.5 flex items-center gap-1.5 text-xs font-medium text-white-2 hover:text-accent transition-colors tabular-nums cursor-pointer"
+              >
+                <span>{PROFILE.phone}</span>
                 <Copy className="h-3 w-3 shrink-0 opacity-60" aria-hidden="true" />
               </button>
             </div>
@@ -153,31 +154,32 @@ export default function Sidebar() {
 
           <div className="flex items-start gap-3">
             <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-jet bg-eerie-1 text-accent">
-              <Github className="h-4 w-4" aria-hidden="true" />
+              <Linkedin className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-medium text-muted">GitHub</p>
+              <p className="text-[11px] font-medium text-muted">LinkedIn</p>
               <a
-                href={PROFILE.githubUrl}
+                href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-0.5 inline-flex items-center gap-1 text-xs font-medium text-white-2 hover:text-accent transition-colors"
               >
-                <span>{PROFILE.githubUsername}</span>
-                <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
+                <span className="truncate">{PROFILE.linkedinHandle}</span>
+                <ExternalLink className="h-3 w-3 shrink-0 opacity-60" aria-hidden="true" />
               </a>
             </div>
           </div>
 
           <div className="pt-2 space-y-2.5">
-            <button
-              type="button"
-              onClick={handleDownloadResume}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-xs font-semibold text-smoky hover:bg-accent-hover transition-colors whitespace-nowrap cursor-pointer"
+            <a
+              href={PROFILE.cvPdfUrl}
+              download="Prerna_Kumari_CV.pdf"
+              onClick={() => showToast('Downloading Prerna_Kumari_CV.pdf', 'success')}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-xs font-semibold text-smoky hover:bg-accent-hover transition-colors whitespace-nowrap"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Download Resume</span>
-            </button>
+              <span>Download CV (PDF)</span>
+            </a>
             <Link
               to="/saved"
               className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-jet bg-eerie-1 px-4 py-2 text-xs font-medium text-light-gray hover:text-white-2 hover:border-light-gray/40 transition-colors whitespace-nowrap"
@@ -193,8 +195,8 @@ export default function Sidebar() {
               <a
                 key={social.label}
                 href={social.href}
-                target={social.href.startsWith('mailto:') ? undefined : '_blank'}
-                rel={social.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                target={social.href.startsWith('http') ? '_blank' : undefined}
+                rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                 aria-label={social.label}
                 title={social.label}
                 className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:text-accent hover:bg-onyx transition-colors"
@@ -225,10 +227,25 @@ export default function Sidebar() {
                       <p className="text-[11px] text-muted">Email</p>
                       <button
                         type="button"
-                        onClick={handleCopyEmail}
+                        onClick={() => handleCopy(PROFILE.email, 'Email')}
                         className="text-xs font-medium text-white-2 hover:text-accent truncate max-w-full block cursor-pointer"
                       >
                         {PROFILE.email}
+                      </button>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-jet bg-eerie-1 text-accent">
+                      <Phone className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="text-[11px] text-muted">Phone</p>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(PROFILE.phone, 'Phone number')}
+                        className="text-xs font-medium text-white-2 hover:text-accent tabular-nums cursor-pointer"
+                      >
+                        {PROFILE.phone}
                       </button>
                     </div>
                   </div>
@@ -241,17 +258,34 @@ export default function Sidebar() {
                       <p className="text-xs font-medium text-white-2">{PROFILE.location}</p>
                     </div>
                   </div>
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-jet bg-eerie-1 text-accent">
+                      <Linkedin className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[11px] text-muted">LinkedIn</p>
+                      <a
+                        href={PROFILE.linkedinUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-medium text-white-2 hover:text-accent truncate block"
+                      >
+                        {PROFILE.linkedinHandle}
+                      </a>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                  <button
-                    type="button"
-                    onClick={handleDownloadResume}
-                    className="inline-flex items-center gap-2 rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-smoky hover:bg-accent-hover transition-colors whitespace-nowrap cursor-pointer"
+                  <a
+                    href={PROFILE.cvPdfUrl}
+                    download="Prerna_Kumari_CV.pdf"
+                    onClick={() => showToast('Downloading Prerna_Kumari_CV.pdf', 'success')}
+                    className="inline-flex items-center gap-2 rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-smoky hover:bg-accent-hover transition-colors whitespace-nowrap"
                   >
                     <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Download Resume</span>
-                  </button>
+                    <span>Download CV (PDF)</span>
+                  </a>
                   <Link
                     to="/saved"
                     onClick={() => setExpanded(false)}
@@ -267,8 +301,8 @@ export default function Sidebar() {
                     <a
                       key={social.label}
                       href={social.href}
-                      target={social.href.startsWith('mailto:') ? undefined : '_blank'}
-                      rel={social.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                      target={social.href.startsWith('http') ? '_blank' : undefined}
+                      rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                       aria-label={social.label}
                       className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:text-accent hover:bg-onyx transition-colors"
                     >

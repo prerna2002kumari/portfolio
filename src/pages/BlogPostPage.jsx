@@ -69,7 +69,7 @@ export default function BlogPostPage() {
           className="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-accent transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Back to Blog</span>
+          <span>Back to Notes</span>
         </Link>
 
         <button

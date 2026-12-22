@@ -82,16 +82,16 @@ export default function ContactPage() {
     >
       <PageHeader
         title="Contact"
-        subtitle="Have a project idea, engineering role, or question? Your form draft is auto-saved locally while you type."
+        subtitle="Reach out regarding Ph.D. admission opportunities, research collaborations, or full-time teaching positions. Form drafts auto-save locally."
       />
 
-      {/* Styled Static Location Card (no fragile external map iframe) */}
+      {/* Styled Static Location & Direct Contact Card */}
       <motion.section
         variants={sectionVariants}
         className="relative overflow-hidden rounded-2xl border border-jet bg-[#171719] p-6 sm:p-8"
       >
         <div className="pointer-events-none absolute inset-0 bg-subtle-grid opacity-70" aria-hidden="true" />
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div className="relative z-10 flex flex-col gap-5">
           <div className="flex items-start gap-4">
             <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-jet bg-eerie-2 text-accent">
               <MapPin className="h-5 w-5" aria-hidden="true" />
@@ -103,15 +103,31 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={handleCopyEmail}
-            className="inline-flex items-center gap-2 rounded-xl border border-jet bg-eerie-2 px-4 py-2.5 text-xs font-medium text-white-2 hover:border-accent hover:text-accent transition-colors self-start sm:self-center cursor-pointer"
-          >
-            <Mail className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-            <span>{PROFILE.email}</span>
-            <Copy className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="inline-flex items-center gap-2 rounded-xl border border-jet bg-eerie-2 px-4 py-2.5 text-xs font-medium text-white-2 hover:border-accent hover:text-accent transition-colors cursor-pointer"
+            >
+              <Mail className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+              <span>{PROFILE.email}</span>
+              <Copy className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
+            </button>
+            <a
+              href={`tel:+91${PROFILE.phone}`}
+              className="inline-flex items-center gap-2 rounded-xl border border-jet bg-eerie-2 px-4 py-2.5 text-xs font-medium text-white-2 hover:border-accent hover:text-accent transition-colors tabular-nums"
+            >
+              <span>Phone: {PROFILE.phone}</span>
+            </a>
+            <a
+              href={PROFILE.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-jet bg-eerie-2 px-4 py-2.5 text-xs font-medium text-white-2 hover:border-accent hover:text-accent transition-colors"
+            >
+              <span>LinkedIn: {PROFILE.linkedinHandle}</span>
+            </a>
+          </div>
         </div>
       </motion.section>
 

@@ -58,8 +58,8 @@ export default function PortfolioPage() {
       className="space-y-8"
     >
       <PageHeader
-        title="Portfolio"
-        subtitle="Selected web applications, mobile products, UI systems, and open-source tools. Sample case studies are labeled on detail pages."
+        title="Research & work"
+        subtitle="Empirical study, national survey fieldwork, risk analytics, academic leadership, and proposed Ph.D. research directions."
       />
 
       {/* Filter & Search Toolbar */}

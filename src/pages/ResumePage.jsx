@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Award, Briefcase, Download, GraduationCap, Printer } from 'lucide-react';
+import { Award, Briefcase, Download, GraduationCap, Printer, Users } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import Modal from '../components/Modal';
 import {
   CERTIFICATIONS,
   EDUCATION,
   EXPERIENCE,
+  PROFILE,
+  RESPONSIBILITIES,
   SKILL_GROUPS,
-  generateResumeText,
 } from '../data/profileData';
 import { useApp } from '../context/AppContext';
 import { pageVariants, sectionVariants } from '../utils/motion';
@@ -17,20 +18,6 @@ export default function ResumePage() {
   const { showToast } = useApp();
   const [activeSkillTab, setActiveSkillTab] = useState(SKILL_GROUPS[0].category);
   const [selectedCert, setSelectedCert] = useState(null);
-
-  const handleDownload = () => {
-    const content = generateResumeText();
-    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Prerna-Kumari-Resume.txt';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showToast('Resume downloaded (local text copy)', 'success');
-  };
 
   const handlePrint = () => {
     window.print();
@@ -47,8 +34,8 @@ export default function ResumePage() {
       className="space-y-10"
     >
       <PageHeader
-        title="Resume"
-        subtitle="Career timeline, academic foundation, technical proficiencies, and certifications."
+        title="Resume / CV"
+        subtitle="Academic qualifications, experience, leadership, honors, and analytical competencies."
         action={
           <div className="no-print flex items-center gap-2.5">
             <button
@@ -57,61 +44,30 @@ export default function ResumePage() {
               className="inline-flex items-center gap-1.5 rounded-xl border border-jet bg-eerie-1 px-3.5 py-2 text-xs font-medium text-light-gray hover:text-white-2 hover:border-light-gray/40 transition-colors whitespace-nowrap cursor-pointer"
             >
               <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Print CV</span>
+              <span>Print</span>
             </button>
-            <button
-              type="button"
-              onClick={handleDownload}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-smoky hover:bg-accent-hover transition-colors whitespace-nowrap cursor-pointer"
+            <a
+              href={PROFILE.cvPdfUrl}
+              download="Prerna_Kumari_CV.pdf"
+              onClick={() => showToast('Downloading Prerna_Kumari_CV.pdf', 'success')}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-smoky hover:bg-accent-hover transition-colors whitespace-nowrap"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Download</span>
-            </button>
+              <span>Download PDF</span>
+            </a>
           </div>
         }
       />
 
-      {/* Experience Timeline */}
-      <motion.section variants={sectionVariants}>
-        <div className="flex items-center gap-3 mb-6">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-jet bg-eerie-1 text-accent">
-            <Briefcase className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <h3 className="text-xl font-semibold text-white-2">Experience</h3>
-        </div>
-
-        <ol className="relative ml-5 border-l border-jet space-y-7 pl-7">
-          {EXPERIENCE.map((item) => (
-            <li key={item.id} className="relative">
-              <span
-                aria-hidden="true"
-                className="absolute -left-[33px] top-1.5 h-2.5 w-2.5 rounded-full bg-accent ring-4 ring-eerie-2"
-              />
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                <h4 className="text-base font-semibold text-white-2">{item.role}</h4>
-                <span className="text-xs font-medium text-accent tabular-nums whitespace-nowrap">
-                  {item.period}
-                </span>
-              </div>
-              <p className="mt-0.5 text-xs text-muted">
-                <span>{item.company}</span>
-                <span aria-hidden="true" className="mx-1.5">·</span>
-                <span>{item.location}</span>
-              </p>
-              <p className="mt-2.5 text-sm text-light-gray/90 leading-relaxed">
-                {item.summary}
-              </p>
-              <ul className="mt-2.5 space-y-1.5 text-sm text-muted">
-                {item.highlights.map((bullet, idx) => (
-                  <li key={idx} className="flex items-start gap-2 leading-relaxed">
-                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-light-gray/50" aria-hidden="true" />
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
+      {/* Objective */}
+      <motion.section
+        variants={sectionVariants}
+        className="rounded-2xl border border-jet bg-eerie-1 p-5 sm:p-6"
+      >
+        <h3 className="text-sm font-semibold text-accent mb-2">Objective</h3>
+        <p className="text-sm text-light-gray/90 leading-relaxed">
+          Analytical professional with over a year of experience in risk assessment, underwriting, and data-driven decision making. Seeking a full-time teaching position and Ph.D. admission to foster academic excellence, build a career in research, and mentor students by linking economic theory with practical, real-world applications.
+        </p>
       </motion.section>
 
       {/* Education Timeline */}
@@ -131,15 +87,18 @@ export default function ResumePage() {
                 className="absolute -left-[33px] top-1.5 h-2.5 w-2.5 rounded-full bg-accent ring-4 ring-eerie-2"
               />
               <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                <h4 className="text-base font-semibold text-white-2">{edu.degree}</h4>
+                <h4 className="text-base font-semibold text-white-2">{edu.institution}</h4>
                 <span className="text-xs font-medium text-accent tabular-nums whitespace-nowrap">
                   {edu.period}
                 </span>
               </div>
+              <p className="mt-0.5 text-sm font-medium text-light-gray">
+                {edu.degree}
+              </p>
               <p className="mt-0.5 text-xs text-muted">
-                <span>{edu.institution}</span>
-                <span aria-hidden="true" className="mx-1.5">·</span>
                 <span>{edu.location}</span>
+                <span aria-hidden="true" className="mx-1.5">·</span>
+                <span className="tabular-nums text-white-2">GPA: {edu.gpa}</span>
               </p>
               <p className="mt-2 text-sm text-light-gray/85 leading-relaxed">
                 {edu.details}
@@ -149,10 +108,72 @@ export default function ResumePage() {
         </ol>
       </motion.section>
 
-      {/* Skills & Proficiencies */}
+      {/* Experience Timeline */}
+      <motion.section variants={sectionVariants}>
+        <div className="flex items-center gap-3 mb-6">
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-jet bg-eerie-1 text-accent">
+            <Briefcase className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <h3 className="text-xl font-semibold text-white-2">Experience</h3>
+        </div>
+
+        <ol className="relative ml-5 border-l border-jet space-y-7 pl-7">
+          {EXPERIENCE.map((item) => (
+            <li key={item.id} className="relative">
+              <span
+                aria-hidden="true"
+                className="absolute -left-[33px] top-1.5 h-2.5 w-2.5 rounded-full bg-accent ring-4 ring-eerie-2"
+              />
+              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                <h4 className="text-base font-semibold text-white-2">{item.company}</h4>
+                <span className="text-xs font-medium text-accent tabular-nums whitespace-nowrap">
+                  {item.period}
+                </span>
+              </div>
+              <p className="mt-0.5 text-xs text-muted">
+                <span className="text-light-gray font-medium">{item.role}</span>
+                <span aria-hidden="true" className="mx-1.5">·</span>
+                <span>{item.location}</span>
+              </p>
+              <p className="mt-2.5 text-sm text-light-gray/90 leading-relaxed">
+                {item.summary}
+              </p>
+              <ul className="mt-2.5 space-y-1.5 text-sm text-muted">
+                {item.highlights.map((bullet, idx) => (
+                  <li key={idx} className="flex items-start gap-2 leading-relaxed">
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-light-gray/50" aria-hidden="true" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </motion.section>
+
+      {/* Positions of Responsibility */}
+      <motion.section variants={sectionVariants}>
+        <div className="flex items-center gap-3 mb-5">
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-jet bg-eerie-1 text-accent">
+            <Users className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <h3 className="text-xl font-semibold text-white-2">Positions of responsibility</h3>
+        </div>
+        <div className="grid sm:grid-cols-2 gap-4">
+          {RESPONSIBILITIES.map((item) => (
+            <div key={item.id} className="rounded-xl border border-jet bg-eerie-1 p-5 space-y-1.5">
+              <p className="text-xs font-medium text-accent">{item.organization}</p>
+              <h4 className="text-base font-semibold text-white-2">{item.role}</h4>
+              <p className="text-sm text-muted leading-relaxed">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </motion.section>
+
+      {/* Skills & Competencies */}
       <motion.section variants={sectionVariants}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-          <h3 className="text-xl font-semibold text-white-2">My skills</h3>
+          <h3 className="text-xl font-semibold text-white-2">Core competencies</h3>
           <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl border border-jet bg-eerie-1">
             {SKILL_GROUPS.map((group) => (
               <button
@@ -192,13 +213,13 @@ export default function ResumePage() {
         </div>
       </motion.section>
 
-      {/* Certifications Summary */}
+      {/* Honors, Prizes & Certifications */}
       <motion.section variants={sectionVariants}>
         <div className="flex items-center gap-3 mb-5">
           <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-jet bg-eerie-1 text-accent">
             <Award className="h-4 w-4" aria-hidden="true" />
           </span>
-          <h3 className="text-xl font-semibold text-white-2">Credentials</h3>
+          <h3 className="text-xl font-semibold text-white-2">Honors, prizes &amp; certifications</h3>
         </div>
         <div className="grid sm:grid-cols-2 gap-3">
           {CERTIFICATIONS.map((cert) => (
@@ -222,18 +243,14 @@ export default function ResumePage() {
       <Modal
         isOpen={Boolean(selectedCert)}
         onClose={() => setSelectedCert(null)}
-        title={selectedCert?.title || 'Certification'}
+        title={selectedCert?.title || 'Academic Honor'}
       >
         {selectedCert && (
           <div className="space-y-4 text-sm text-light-gray/90">
             <p className="text-xs text-muted">
-              {selectedCert.issuer} · {selectedCert.category} · Issued {selectedCert.date}
+              {selectedCert.issuer} · {selectedCert.category} · {selectedCert.date}
             </p>
             <p className="leading-relaxed">{selectedCert.details}</p>
-            <div className="rounded-xl border border-jet bg-eerie-1 px-4 py-3 text-xs flex items-center justify-between gap-2">
-              <span className="text-muted">Sample Credential ID</span>
-              <span className="font-mono text-white-2">{selectedCert.credentialId}</span>
-            </div>
           </div>
         )}
       </Modal>

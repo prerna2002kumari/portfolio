@@ -62,7 +62,7 @@ export default function ProjectDetailPage() {
           className="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-accent transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Back to Portfolio</span>
+          <span>Back to Research</span>
         </Link>
 
         <button
@@ -188,7 +188,7 @@ export default function ProjectDetailPage() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-smoky hover:bg-accent-hover transition-colors"
           >
-            <span>Profile</span>
+            <span>LinkedIn</span>
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>

@@ -4,13 +4,13 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   Award,
+  BarChart3,
+  BookOpen,
   ChevronDown,
-  Code2,
-  Palette,
+  Compass,
+  GraduationCap,
   Pause,
   Play,
-  Server,
-  Smartphone,
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import Modal from '../components/Modal';
@@ -18,6 +18,7 @@ import {
   CERTIFICATIONS,
   FAQS,
   PROFILE,
+  RESEARCH_INTERESTS,
   SERVICES,
   TECH_STACK_ROW_1,
   TECH_STACK_ROW_2,
@@ -29,14 +30,14 @@ import { cardVariants, pageVariants, sectionVariants, staggerGridVariants } from
 
 function ServiceIcon({ icon }) {
   switch (icon) {
-    case 'smartphone':
-      return <Smartphone className="h-5 w-5 text-accent" aria-hidden="true" />;
-    case 'code':
-      return <Code2 className="h-5 w-5 text-accent" aria-hidden="true" />;
-    case 'palette':
-      return <Palette className="h-5 w-5 text-accent" aria-hidden="true" />;
+    case 'book':
+      return <BookOpen className="h-5 w-5 text-accent" aria-hidden="true" />;
+    case 'graduation':
+      return <GraduationCap className="h-5 w-5 text-accent" aria-hidden="true" />;
+    case 'chart':
+      return <BarChart3 className="h-5 w-5 text-accent" aria-hidden="true" />;
     default:
-      return <Server className="h-5 w-5 text-accent" aria-hidden="true" />;
+      return <Compass className="h-5 w-5 text-accent" aria-hidden="true" />;
   }
 }
 
@@ -78,7 +79,27 @@ export default function AboutPage() {
           ))}
         </motion.div>
 
-        {/* Key Highlights Row */}
+        {/* Current Academic Goal Callout */}
+        <motion.div
+          variants={sectionVariants}
+          className="mt-6 rounded-2xl border border-accent/35 bg-accent-soft p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
+          <div className="space-y-1 max-w-2xl">
+            <p className="text-xs font-semibold text-accent">Current Focus</p>
+            <p className="text-sm text-white-2 leading-relaxed">
+              Currently between roles and actively seeking <strong>Ph.D. admission</strong> in Economics / allied fields as well as full-time <strong>teaching or research positions</strong>.
+            </p>
+          </div>
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2.5 text-xs font-semibold text-smoky hover:bg-accent-hover transition-colors whitespace-nowrap shrink-0 self-start sm:self-center"
+          >
+            <span>Get in touch</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </motion.div>
+
+        {/* Key Academic & Experience Highlights Row */}
         <motion.div
           variants={staggerGridVariants}
           className="mt-7 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4"
@@ -98,9 +119,9 @@ export default function AboutPage() {
         </motion.div>
       </section>
 
-      {/* What I'm Doing */}
+      {/* What I Focus On */}
       <motion.section variants={sectionVariants}>
-        <h3 className="text-xl font-semibold text-white-2 mb-5">What I&apos;m doing</h3>
+        <h3 className="text-xl font-semibold text-white-2 mb-5">Research, teaching &amp; analysis</h3>
         <div className="grid sm:grid-cols-2 gap-4">
           {SERVICES.map((service) => (
             <motion.article
@@ -123,14 +144,29 @@ export default function AboutPage() {
         </div>
       </motion.section>
 
-      {/* Tech Stack Marquee */}
+      {/* Research Interests */}
+      <motion.section variants={sectionVariants}>
+        <h3 className="text-xl font-semibold text-white-2 mb-4">Prospective Ph.D. research interests</h3>
+        <div className="rounded-2xl border border-jet bg-eerie-1 p-5 sm:p-6">
+          <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm text-light-gray/90">
+            {RESEARCH_INTERESTS.map((interest) => (
+              <li key={interest} className="flex items-start gap-2.5 leading-snug">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                <span>{interest}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </motion.section>
+
+      {/* Disciplines & Tools Marquee */}
       <motion.section variants={sectionVariants}>
         <div className="flex items-center justify-between gap-4 mb-4">
-          <h3 className="text-xl font-semibold text-white-2">Tech stack & tools</h3>
+          <h3 className="text-xl font-semibold text-white-2">Subjects &amp; analytical tools</h3>
           <button
             type="button"
             onClick={() => updatePreference('pauseMarquee', !preferences.pauseMarquee)}
-            aria-label={preferences.pauseMarquee ? 'Resume scrolling tech stack' : 'Pause scrolling tech stack'}
+            aria-label={preferences.pauseMarquee ? 'Resume scrolling topics' : 'Pause scrolling topics'}
             className="inline-flex items-center gap-1.5 rounded-lg border border-jet bg-eerie-1 px-3 py-1.5 text-xs font-medium text-light-gray hover:text-accent transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             {preferences.pauseMarquee ? (
@@ -181,15 +217,15 @@ export default function AboutPage() {
         </div>
       </motion.section>
 
-      {/* Selected Projects Preview */}
+      {/* Selected Research & Experience Highlights */}
       <motion.section variants={sectionVariants}>
         <div className="flex items-center justify-between gap-4 mb-5">
-          <h3 className="text-xl font-semibold text-white-2">Selected work</h3>
+          <h3 className="text-xl font-semibold text-white-2">Selected research &amp; work</h3>
           <Link
             to="/portfolio"
             className="inline-flex items-center gap-1.5 text-xs font-medium text-accent hover:text-accent-hover transition-colors whitespace-nowrap shrink-0"
           >
-            <span>View all projects</span>
+            <span>View all</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>
@@ -214,7 +250,7 @@ export default function AboutPage() {
                   <span aria-hidden="true" className="mx-1.5">·</span>
                   <span className="tabular-nums">{project.year}</span>
                 </p>
-                <h4 className="mt-1 text-sm font-semibold text-white-2 group-hover:text-accent transition-colors truncate">
+                <h4 className="mt-1 text-sm font-semibold text-white-2 group-hover:text-accent transition-colors leading-snug">
                   {project.title}
                 </h4>
               </div>
@@ -223,10 +259,10 @@ export default function AboutPage() {
         </div>
       </motion.section>
 
-      {/* Certifications */}
+      {/* Honors, Prizes & Certifications */}
       <motion.section variants={sectionVariants}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-          <h3 className="text-xl font-semibold text-white-2">Certifications</h3>
+          <h3 className="text-xl font-semibold text-white-2">Honors, prizes &amp; certifications</h3>
           <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-eerie-1 border border-jet/80">
             {certCategories.map((cat) => (
               <button
@@ -260,7 +296,7 @@ export default function AboutPage() {
                 <p className="text-xs text-muted">
                   <span>{cert.issuer}</span>
                   <span aria-hidden="true" className="mx-1.5">·</span>
-                  <span className="tabular-nums">{cert.date.slice(0, 4)}</span>
+                  <span className="tabular-nums">{cert.date}</span>
                 </p>
                 <h4 className="mt-1 text-sm font-medium text-white-2 group-hover:text-accent transition-colors leading-snug">
                   {cert.title}
@@ -271,22 +307,22 @@ export default function AboutPage() {
         </div>
       </motion.section>
 
-      {/* Workspace Visual Feature */}
+      {/* Study Workspace Visual */}
       <motion.section variants={sectionVariants}>
-        <h3 className="text-xl font-semibold text-white-2 mb-4">Workspace & setup</h3>
+        <h3 className="text-xl font-semibold text-white-2 mb-4">Study &amp; analysis desk</h3>
         <div className="overflow-hidden rounded-2xl border border-jet bg-eerie-1">
           <div className="aspect-[16/9] w-full overflow-hidden">
             <img
               src={PROFILE.workspaceImage}
-              alt="Minimalist dark developer desk setup"
+              alt="Minimalist dark study and research desk setup"
               loading="lazy"
               referrerPolicy="no-referrer"
               className="h-full w-full object-cover"
             />
           </div>
           <div className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-muted border-t border-jet/70">
-            <span>Minimal desk setup built for focused frontend and mobile engineering.</span>
-            <span className="font-mono text-[11px] shrink-0">VS Code · Vite · Figma</span>
+            <span>Dedicated setup for literature review, econometric analysis, and lecture preparation.</span>
+            <span className="font-mono text-[11px] shrink-0">MS Excel · SQL · Econometrics</span>
           </div>
         </div>
       </motion.section>
@@ -336,11 +372,11 @@ export default function AboutPage() {
         </div>
       </motion.section>
 
-      {/* Certification Detail Modal */}
+      {/* Honor / Certification Detail Modal */}
       <Modal
         isOpen={Boolean(selectedCert)}
         onClose={() => setSelectedCert(null)}
-        title={selectedCert?.title || 'Certification'}
+        title={selectedCert?.title || 'Academic Honor'}
       >
         {selectedCert && (
           <div className="space-y-4 text-sm text-light-gray/90">
@@ -349,15 +385,11 @@ export default function AboutPage() {
               <span aria-hidden="true">·</span>
               <span>{selectedCert.category}</span>
               <span aria-hidden="true">·</span>
-              <span className="tabular-nums">Issued {selectedCert.date}</span>
+              <span className="tabular-nums">{selectedCert.date}</span>
             </div>
             <p className="leading-relaxed">{selectedCert.details}</p>
-            <div className="rounded-xl border border-jet bg-eerie-1 px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-2">
-              <span className="text-muted">Sample Credential ID</span>
-              <span className="font-mono text-white-2">{selectedCert.credentialId}</span>
-            </div>
             <div className="text-xs text-muted">
-              Topics: {selectedCert.tech.join(' · ')}
+              Areas: {selectedCert.tech.join(' · ')}
             </div>
           </div>
         )}

@@ -52,8 +52,8 @@ export default function BlogPage() {
       className="space-y-8"
     >
       <PageHeader
-        title="Blog"
-        subtitle="Articles and field notes on frontend architecture, cross-platform mobile tooling, and reliable static hosting."
+        title="Notes & writing"
+        subtitle="Study notes and reflections on econometrics, CPI field surveys, agricultural markets, and preparing for Ph.D. research and teaching."
       />
 
       {/* Filters */}
