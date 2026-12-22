@@ -238,11 +238,10 @@ export const CERTIFICATIONS = [
 ];
 
 export const RESEARCH_INTERESTS = [
-  'Indian Agricultural Economics & Rural Development',
-  'Public Expenditure, Fiscal Policy & Growth',
-  'Inflation Measurement, CPI & Consumption Patterns',
-  'Social Exclusion, Equity & Inclusive Policy',
-  'Agribusiness Value Chains & Risk Analysis',
+  'Labour Economics',
+  'Energy Economics',
+  'Agricultural Economics',
+  'Environmental Economics',
 ];
 
 export const FAQS = [
@@ -254,7 +253,7 @@ export const FAQS = [
   {
     id: 'faq-2',
     question: 'What are your primary areas of academic and research interest?',
-    answer: 'My interests span agricultural and agribusiness economics, public expenditure and economic growth, consumer price inflation and national survey systems, inclusive development policy, and applied risk modeling.',
+    answer: 'My prospective Ph.D. research interests are in labour economics, energy economics, agricultural economics, and environmental economics.',
   },
   {
     id: 'faq-3',
